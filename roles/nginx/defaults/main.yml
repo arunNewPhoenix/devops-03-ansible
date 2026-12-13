@@ -1,0 +1,4 @@
+---
+nginx_port: 8080
+app_name: "Orders API"
+app_environment: "development"

@@ -1,0 +1,14 @@
+server {
+    listen {{ nginx_port }};
+    server_name localhost;
+
+    location / {
+        default_type text/plain;
+        return 200 "{{ app_name }} - Managed by Ansible ({{ app_environment }})\n";
+    }
+
+    location /health {
+        default_type application/json;
+        return 200 '{"status":"healthy","managed_by":"ansible","environment":"{{ app_environment }}"}';
+    }
+}

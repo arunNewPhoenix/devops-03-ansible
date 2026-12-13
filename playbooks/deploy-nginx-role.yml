@@ -1,0 +1,8 @@
+---
+- name: Deploy Nginx using reusable Ansible role
+  hosts: local
+  become: yes
+  gather_facts: no
+
+  roles:
+    - nginx

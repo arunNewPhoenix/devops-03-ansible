@@ -1,0 +1,13 @@
+---
+- name: Deploy Nginx virtual host configuration
+  template:
+    src: orders-api.conf.j2
+    dest: /etc/nginx/conf.d/orders-api.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Reload Nginx
+
+- name: Validate Nginx configuration
+  command: nginx -t
+  changed_when: false

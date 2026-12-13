@@ -1,0 +1,10 @@
+
+---
+- name: Deploy Nginx configuration using Ansible role
+  hosts: aws_ec2
+  become: yes
+  gather_facts: yes
+
+  roles:
+    - nginx
+
